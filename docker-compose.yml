@@ -1,0 +1,25 @@
+
+services:
+  server:
+    build: ./server
+    container_name: fix_server
+    ports:
+      - "5001:5001"
+      - "6000:6000"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 2g
+
+  client:
+    build: ./client
+    container_name: fix_client
+    depends_on:
+      - server
+    command: ./build/client benchmark 100000
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 2g

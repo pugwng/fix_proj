@@ -1,0 +1,11 @@
+build/
+*/build/
+*.o
+*.out
+*.log
+.vscode/
+log/
+store/
+*/CMakeFiles/
+*.cmake
+Makefile
